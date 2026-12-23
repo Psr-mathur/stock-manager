@@ -2,6 +2,8 @@
 
 A modern, full-stack, offline-first inventory and sales management system. Built with a fast **React 19 & Tailwind CSS v4** frontend, a scalable **Node.js Express** backend API powered by **Prisma** & **PostgreSQL**, an integrated **AdminJS Back-office CMS**, and native mobile capabilities compiled via **Capacitor** into an Android APK.
 
+**📱 Android app:** [Download the latest APK](https://github.com/Psr-mathur/stock-manager/releases/latest)
+
 ---
 
 ## 🗺️ System Architecture
@@ -230,7 +232,7 @@ The repository includes a PowerShell automation script `setup-and-build.ps1` ins
 6. **Configures the local properties** file for Gradle.
 7. **Initiates the Vite production build** and syncs compiled assets with the Android directory (`npx cap sync`).
 8. **Compiles the Debug APK** utilizing Gradle.
-9. **Moves the artifact** to the frontend root folder as `Stock-Manager.apk` (approx. 4.3 MB).
+9. **Moves the artifact** to the frontend root folder as `Stock-Manager.apk` (approx. 8 MB). The APK is not tracked in git; publish it on the [Releases page](https://github.com/Psr-mathur/stock-manager/releases).
 
 ---
 
