@@ -17,7 +17,9 @@
 		"downlevelIteration": true,
 		"types": ["node", "vite/client"],
 		"paths": {
-			"@/*": ["./src/*"]
+			"@/*": ["./src/*"],
+			"@sms/shared": ["../packages/shared/src/index.ts"],
+			"@sms/shared/*": ["../packages/shared/src/*"]
 		}
 	}
 }

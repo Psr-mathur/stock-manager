@@ -76,3 +76,5 @@ android-sdk/
 
 # AdminJS cache/bundler outputs
 .adminjs/
+
+*.tsbuildinfo

@@ -1,8 +1,4 @@
-import * as zod from 'zod';
-
-/**
- * @summary Health check
- */
-export const HealthCheckResponse = zod.object({
-  "status": zod.string()
-})
+export {
+  type HealthCheck,
+  HealthCheckResponse,
+} from '@sms/shared';

@@ -1,63 +1,24 @@
 import api from './axios';
 
-// ─── Types ──────────────────────────────────────────────────────────────────
+// ─── Types (Shared Monorepo Package) ────────────────────────────────────────
 
-export type ItemStatus = 'in_stock' | 'low_stock' | 'out_of_stock';
+import type {
+  ItemStatus,
+  Item,
+  Supplier,
+  Customer,
+  Purchase,
+  Sale,
+} from '@sms/shared';
 
-export interface Item {
-  id: string;
-  name: string;
-  description: string | null;
-  quantity: number;
-  status: ItemStatus;
-  lowStockThreshold: number;
-  createdAt: string;
-  updatedAt: string;
-}
-
-export interface Supplier {
-  id: string;
-  name: string;
-  contactName: string | null;
-  phone: string | null;
-  email: string | null;
-  address: string | null;
-  createdAt: string;
-}
-
-export interface Customer {
-  id: string;
-  name: string;
-  contactName: string | null;
-  phone: string | null;
-  email: string | null;
-  address: string | null;
-  createdAt: string;
-}
-
-export interface Purchase {
-  id: string;
-  itemId: string;
-  itemName: string;
-  supplierId: string;
-  supplierName: string;
-  quantity: number;
-  notes: string | null;
-  date: string;
-  createdAt: string;
-}
-
-export interface Sale {
-  id: string;
-  itemId: string;
-  itemName: string;
-  customerId: string;
-  customerName: string;
-  quantity: number;
-  notes: string | null;
-  date: string;
-  createdAt: string;
-}
+export type {
+  ItemStatus,
+  Item,
+  Supplier,
+  Customer,
+  Purchase,
+  Sale,
+};
 
 // ─── Items ───────────────────────────────────────────────────────────────────
 

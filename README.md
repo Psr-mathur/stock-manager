@@ -73,21 +73,29 @@ graph TD
 
 ---
 
-## 📂 Project Structure
+## 📂 Monorepo Structure
 
 ```text
 sms/
+├── package.json                   # Root Monorepo configuration (NPM Workspaces)
+│
+├── packages/
+│   └── shared/                    # @sms/shared (Common Zod schemas & TypeScript types)
+│       ├── src/
+│       │   ├── models/            # Entity models (items, sales, purchases, etc.)
+│       │   └── index.ts
+│       ├── package.json
+│       └── tsconfig.json
+│
 ├── backend/                       # Node.js Server Application
 │   ├── prisma/
 │   │   └── schema.prisma          # Prisma Schema Definition (PostgreSQL)
 │   ├── src/
 │   │   ├── api/                   # REST Endpoints (items, sales, sync, etc.)
-│   │   │   ├── sync/              # Pull/Push local sync logic
-│   │   │   └── api.router.ts      # Core API router
-│   │   ├── cms/
-│   │   │   └── admin.ts           # AdminJS Setup & Authentication router
+│   │   ├── cms/                   # AdminJS Setup & Authentication router
 │   │   ├── middleware/            # JWT authentication middleware
 │   │   ├── lib/                   # Database instance, logger, and seed script
+│   │   ├── models/                # Re-exports from @sms/shared
 │   │   ├── app.ts                 # Express configuration and routes mounting
 │   │   └── index.ts               # Server entry point
 │   ├── package.json
@@ -98,7 +106,7 @@ sms/
 │   ├── src/
 │   │   ├── components/            # Shared UI components (Layout, inputs)
 │   │   ├── hooks/                 # React custom hooks (Auth, API query wrappers)
-│   │   ├── lib/                   # Axioms, API configurations, and type contracts
+│   │   ├── lib/                   # Axios client & typed API wrappers (using @sms/shared)
 │   │   ├── pages/                 # UI Views (Dashboard, Items, Sales, etc.)
 │   │   ├── App.tsx                # Client Routing and Providers
 │   │   └── main.tsx               # Client bootstrap code
@@ -135,39 +143,50 @@ CMS_PASSWORD=admin_cms
 CMS_COOKIE_PASSWORD=supersecretcookiepasswordmustbe32charslong
 ```
 
-### 2. Backend Setup
+### 2. Monorepo Installation
 
-1. Navigate to the backend directory and install dependencies:
-   ```bash
-   cd backend
-   npm install
-   ```
-2. Deploy the Prisma database schema:
-   ```bash
-   npx prisma db push
-   ```
-3. Generate the Prisma Client types:
-   ```bash
-   npx prisma generate
-   ```
-4. Start the backend development server:
-   ```bash
-   npm run dev
-   ```
-   *The server will boot on port `5001`, seed the default database administrator, and mount the AdminJS panel at `/admin`.*
+From the repository root, install dependencies across all workspaces with a single command:
 
-### 3. Frontend Setup
+```bash
+npm install
+```
 
-1. Navigate to the frontend directory and install dependencies:
-   ```bash
-   cd ../frontend
-   npm install
-   ```
-2. Start the Vite dev client:
-   ```bash
-   npm run dev
-   ```
-   *The client will boot on port `3000`. By default, Vite proxies requests from `/api` to the backend server running at `http://localhost:5001`.*
+### 3. Database Migration & Client Generation
+
+From the repository root:
+
+```bash
+npm run db:push
+npm run db:generate
+```
+
+### 4. Running Development Servers
+
+Start **both** backend (port 5001) and frontend (port 3000) concurrently from the root:
+
+```bash
+npm run dev
+```
+
+*Or run individual services independently:*
+- `npm run dev:backend` — Starts Express API and AdminJS
+- `npm run dev:frontend` — Starts Vite dev server with proxy to backend
+
+### 5. Building & Typechecking
+
+```bash
+npm run typecheck    # Verifies TypeScript across @sms/shared, backend, and frontend
+npm run build        # Compiles @sms/shared, backend (tsc), and frontend (vite build)
+```
+
+### 6. Deploying the Backend on Render
+
+Use the native Node runtime with these settings:
+
+- **Root Directory**: `backend`
+- **Build Command**: `npm ci && npm run build` (also builds `@sms/shared`)
+- **Start Command**: `npm start`
+- **Build Filters → Included Paths**: `backend/**`, `packages/shared/**`, `package.json`, `package-lock.json`
 
 ---
 
