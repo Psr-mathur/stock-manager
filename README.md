@@ -179,6 +179,15 @@ npm run typecheck    # Verifies TypeScript across @sms/shared, backend, and fron
 npm run build        # Compiles @sms/shared, backend (tsc), and frontend (vite build)
 ```
 
+### 6. Deploying the Backend on Render
+
+Use the native Node runtime with these settings:
+
+- **Root Directory**: `backend`
+- **Build Command**: `npm ci && npm run build` (also builds `@sms/shared`)
+- **Start Command**: `npm start`
+- **Build Filters → Included Paths**: `backend/**`, `packages/shared/**`, `package.json`, `package-lock.json`
+
 ---
 
 ## 🔒 Credentials & Portals
